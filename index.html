@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CloudNine Foods</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css">
+    <link rel="stylesheet" href="e-commerce.css">
+</head>
+<body>
+
+    <header>
+        <h1>CloudNine Foods</h1>
+        <nav>
+            <a href="#">Home</a>
+            <a href="#menu">Menu</a>
+            <a href="#cart">Cart
+                <i class="fa-solid fa-cart-arrow-down"></i>
+                (<span id="cart-count">0</span>)</a>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <h2>Delicious Food Delivered Fast</h2>
+        <p>Fresh | Tasty | Affordable</p>
+        <button>Order Now</button>
+    </section>
+
+    <h2 class="section-title" id="menu">Our Menu</h2>
+
+    <div class="search-box">
+        <input type="text" id="searchInput" placeholder="Search food..." onkeyup="searchFood()">
+    </div>
+
+    <div class="filters">
+        <button onclick="filterCategory('all')">All</button>
+        <button onclick="filterCategory('Rice')">Rice</button>
+        <button onclick="filterCategory('Fast Food')">Fast Food</button>
+        <button onclick="filterCategory('Snacks')">Snacks</button>
+        <button onclick="filterCategory('Drinks')">Drinks</button>
+    </div>
+
+    <section class="products">
+
+        <div class="card" data-category="Rice">
+            <img src="images/Jollof Rice & Chicken.jpg" alt="Jollof rice with chicken">
+            <h3>Jollof Rice & Chicken</h3>
+            <p>&#8358;3300</p>
+            <div class="qty-box">
+                <input type="number" min="1" value="1" id="qty-jollof">
+                <button onclick="addToCart('Jollof Rice & Chicken', 3300, 'qty-jollof')">Add</button>
+            </div>
+        </div>
+
+        <div class="card" data-category="Fast Food">
+            <span class="badge">Best Seller</span>
+            <img src="images/Pizza.jpg" alt="Cheesy Pizza Slice">
+            <h3>Pizza</h3>
+            <p>&#8358;4500</p>
+            <div class="qty-box">
+                <input type="number" min="1" value="1" id="qty-pizza">
+                <button onclick="addToCart('Pizza', 4500, 'qty-pizza')">Add</button>
+            </div>
+        </div>
+
+        <div class="card" data-category="Fast Food">
+            <img src="images/Burger.jpg" alt="Classic burger with cheese and fresh vegetables">
+            <h3>Burger</h3>
+            <p>&#8358;3000</p>
+             <div class="qty-box">
+                <input type="number" min="1" value="1" id="qty-burger">
+                <button onclick="addToCart('Burger', 3000, 'qty-burger')">Add</button>
+            </div>
+        </div>
+
+        <div class="card" data-category="Snacks">
+            <img src="images/shawarma-9601937_1280.jpg" alt="Chicken sharwarma wrap with sauce">
+            <h3>Sharwarma</h3>
+            <p>&#8358;3000</p>
+            <div class="qty-box">
+                <input type="number" min="1" value="1" id="qty-sharwarma">
+                <button onclick="addToCart('Sharwarma', 3000, 'qty-sharwarma')">Add</button>
+            </div>
+        </div>
+
+        <div class="card" data-category="Fast Food">
+            <img src="images/Fried Chicken.jpg" alt="Tasty Fried Chicken">
+            <h3>Fried Chicken</h3>
+            <p>&#8358;2800</p>
+            <div class="qty-box">
+                <input type="number" min="1" value="1" id="qty-fried">
+                <button onclick="addToCart('Fried Chicken', 2800, 'qty-fried')">Add</button>
+            </div>
+        </div>
+
+        <div class="card" data-category="Drinks">
+            <img src="images/chi-exotic-350ml.jpg" alt="Chi Exotic">
+            <h3>Exotic</h3>
+            <p>&#8358;1,800</p>
+            <div class="qty-box">
+                <input type="number" min="1" value="1" id="qty-exotic">
+                <button onclick="addToCart('Exotic', 1800, 'qty-exotic')">Add</button>
+            </div>
+        </div>
+
+    </section>
+
+    <section id="cart" class="cart">
+        <h2>Your Cart</h2>
+        <ul id="cart-items"></ul>
+        <h3>Total: &#8358;<span id="total">0</span></h3>
+        <button onclick="openCheckout()">Checkout</button>
+    </section>
+
+    <div class="modal" id="checkout-modal">
+        <div class="modal-box">
+            <h2>Checkout</h2>
+            <div id="order-summary"></div>
+            <input type="text" placeholder="Full Name">
+            <input type="text" placeholder="Phone Number">
+            <input type="text" placeholder="Address">
+            <button onclick="confirmOrder ()">Confirm Order</button>
+            <button onclick="closeCheckout ()">Close</button>
+        </div>
+    </div>
+
+    <section class="admin">
+        <h2>Admin Panel - Add New Product</h2>
+
+        <input type="text" id="admin-name" placeholder="Food Name">
+        <input type="number" id="admin-price" placeholder="Price">
+        <input type="file" id="admin-image" accept="Image/*">
+
+        <button onclick="addProduct()">Add Product</button>
+    </section>
+
+    <footer>
+        <p>&copy;2026 CloudNine Foods. All Rights Reserved</p>
+    </footer>
+
+    <script src="e-commerce.js"></script>
+    
+</body>
+</html>
